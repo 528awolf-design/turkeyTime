@@ -1,79 +1,109 @@
 html, body {
-    overflow:hidden;
-    background:#ddd
+    overflow: hidden;
+    background: #fee;
 }
-.edible {
-    --brownOne: #753;
-    --brownTwo: #975;
-    --orangeOne: orange;
-    --orangeTwo: darkorange;
-    width:80vmin;
-    height:80vmin;
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
+
+.edible{
+ --brown1: #753;
+ --brown2: #975;
+ --orange1: orange;
+ --orange2: darkorange;
+ width: 80vmin;
+ height: 80vmin;
+ position: absolute;
+ top: 50%;
+ left: 50%;
+ transform: translate(-50%, -50%);
 }
-.edible div {
-    box-sizing:border-box;
+
+.edible div{
     position: absolute;
+    box-sizing: border-box;
 }
-/* 1: BUILD the BODY */
-.body {
-    background: var(--brownOne);
-    color: var(--brownOne);
-    width:40%;
-    height:40%;
-    border-radius:50%;
+
+/* STEP 1 Build the body */ 
+
+.body{
+    width: 40%;
+    height: 40%;
+    background: var(--brown1);
+    color: var(--brown1);
+    border-radius: 50%;
     top:40%;
     left:50%;
-    transform:translate(-50%,0);
-    box-shadow:-4vmin 14.5vmin 0 -13vmin, 4vmin 14.5vmin 0 -13vmin;
+    transform: translate(-50%,0);
+    box-shadow: 
+        -4vmin 14.5vmin 0 -13vmin,
+        4vmin 14.5vmin 0 -13vmin
 }
-.wing {
-    background:var(--brownTwo);
-    height:30%;
+
+.wing{
+    background: var(--brown2);
+    height: 30%;
     width:20%;
-    transform-origin:top right;
-    top:41.25%;
-    left:23%;
-    border-radius: 100% 0 100% 5%;
-    transform:rotate(-10deg);
+    border-radius: 100% 0% 100% 5%;
+    transform-origin: top right;
+    top:41%;
+    left: 23%;
+    transform: rotate(-10deg);
 }
+
+
+
 .wing + .wing {
-    left:auto;
-    right:43%;
-    transform:scaleX(-1) rotate(-10deg);
+    left: auto;
+    right: 43%;
+    transform: scaleX(-1) rotate(-10deg)
 }
+
 .head {
-    height:19%;
-    width:19%;
-    top:15%;
-    left:50%;
-    background:var(--brownTwo);
-    transform:translate(-50%,0);
-    border-radius:50%;
-    clip-path:polygon(0% 20%, 100% 20%, 100% 500%, 0% 500%);
+ width: 19%;
+ height: 19%;
+ border-radius: 50%;
+ background: var(--brown2);
+ top: 15%;
+ left: 50%;
+ transform: translate(-50%, 0);
+ clip-path: polygon(0% 20%, 100% 20%, 100% 500%, 0% 500%);
 }
 .head::before {
-    content:"";
-    display:block;
-    position:absolute;
-    background:var(--brownTwo);
-    height:120%;
-    width:40%;
-    top:80%;
-    left:50%;
-    transform:translate(-50%,0);
-    border-radius:0 0 100% 100% / 30%;
+ content: "";
+ display: block;
+ position: absolute;
+ width: 40%;
+ height: 120%;
+ background: var(--brown2);
+ top: 80%;
+ left: 50%;
+ transform: translate(-50%, 0);
+ border-radius: 0 0 100% 100% / 30%;
 }
+
 .eye {
-    width:10%;
-    height:10%;
-    background:black;
-    border-radius:50%;
-    transform:translate(-50%,0) translate(-2.5vmin,0);
-    top:45%;
-    left:50%;
-    box-shadow:5vmin 0;
+ width: 10%;
+ height: 10%;
+ background: black;
+ border-radius: 50%;
+ top: 45%;
+ left: 50%;
+ transform: translate(-50%, 0) translate(-2.5vmin, 0);
+ box-shadow: 5vmin 0
 }
+.beak {
+ width: 4vmin;
+ height: 3vmin;
+ border-left: 4vmin solid var(--orange1);
+ border-top: 1.5vmin solid transparent;
+ border-bottom: 1.5vmin solid transparent;
+ top: 60%;
+ left: 50%;
+      }
+       .gobble {
+         width: 2.5vmin;
+         height: 6vmin;
+         background: #d00;
+         border-radius: 100% / 100% 0 100% 100%;
+         top: 60%;
+         left: 50%;
+         transform: translate(-100%, 0);
+      }

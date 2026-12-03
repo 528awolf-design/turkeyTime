@@ -1,0 +1,272 @@
+/* I used AI to generate the racing helmet. */
+
+
+html, body {
+    overflow: hidden;
+    background: #fee;
+}
+
+.edible{
+ --brown1: #753;
+ --brown2: #975;
+ --orange1: orange;
+ --orange2: darkorange;
+ --red1: red;
+ --white1: white;
+ --blue1: blue;
+ width: 80vmin;
+ height: 80vmin;
+ position: absolute;
+ top: 50%;
+ left: 50%;
+ transform: translate(-50%, -50%);
+}
+
+.edible div{
+    position: absolute;
+    box-sizing: border-box;
+}
+
+/* STEP 1 Build the body */ 
+
+.body{
+    width: 40%;
+    height: 40%;
+    background: var(--brown1);
+    color: var(--brown1);
+    border-radius: 50%;
+    top:40%;
+    left:50%;
+    transform: translate(-50%,0);
+    box-shadow: 
+        -4vmin 14.5vmin 0 -13vmin,
+        4vmin 14.5vmin 0 -13vmin
+}
+
+.wing{
+    background: var(--brown2);
+    height: 30%;
+    width:20%;
+    border-radius: 100% 0% 100% 5%;
+    transform-origin: top right;
+    top:51%;
+    left: 23%;
+    transform: rotate(75deg);
+}
+
+
+
+.wing + .wing {
+    left: auto;
+    right: 43%;
+    transform: scaleX(-1) rotate(75deg)
+}
+
+.head {
+ width: 19%;
+ height: 19%;
+ border-radius: 50%;
+ background: var(--brown2);
+ top: 15%;
+ left: 50%;
+ transform: translate(-50%, 0);
+ clip-path: polygon(0% 20%, 100% 20%, 100% 500%, 0% 500%);
+}
+.head::before {
+ content: "";
+ display: block;
+ position: absolute;
+ width: 40%;
+ height: 120%;
+ background: var(--brown2);
+ top: 80%;
+ left: 50%;
+ transform: translate(-50%, 0);
+ border-radius: 0 0 100% 100% / 30%;
+}
+
+.eye {
+ width: 10%;
+ height: 10%;
+ background: black;
+ border-radius: 50%;
+ top: 45%;
+ left: 50%;
+ transform: translate(-50%, 0) translate(-2.5vmin, 0);
+ box-shadow: 5vmin 0
+}
+.beak {
+ width: 4vmin;
+ height: 3vmin;
+ border-left: 4vmin solid var(--orange1);
+ border-top: 1.5vmin solid transparent;
+ border-bottom: 1.5vmin solid transparent;
+ top: 60%;
+ left: 50%;
+      }
+       .gobble {
+         width: 2.5vmin;
+         height: 6vmin;
+         background: var(--blue1);
+         border-radius: 100% / 100% 0 100% 100%;
+         top: 60%;
+         left: 50%;
+         transform: translate(-100%, 0);
+      }
+   .leg {
+         width: 3%;
+         height: 38%;
+         background: var(--orange1);
+         top: 79%;
+         left: 50%;
+         transform: translate(-50%, 0) translate(-4vmin, 0);
+         border-radius: 5vmin / 50%;
+         background-image:
+            repeating-linear-gradient(transparent 0 10%, rgba(0, 0, 0, 0.1) 0 11%);
+      }
+   .leg+.leg {
+         transform: translate(-50%, 0) translate(4vmin, 0);
+      }
+ .leg::before,
+      .leg::after {
+         content: "";
+         display: block;
+         position: absolute;
+         width: 80%;
+         height: 35%;
+         left: 50%;
+         bottom: 0;
+         background: var(--orange1);
+         border-radius: 5vmin;
+         transform-origin: 50% 0;
+         transform: translate(-50%, 0) rotate(30deg);
+      }
+.leg::after {
+         transform: translate(-50%, 0) rotate(-30deg);
+      }
+      /* AI CODE INCOMING */
+ .helmetShell {
+         width: 27%;
+         height: 31%;
+         background: #e21b23;
+         border: 0.6vmin solid #b80e17;
+         border-radius: 50% 50% 26% 26% / 48% 48% 14% 14%;
+         top: 5%;
+         left: 50%;
+         transform: translate(-50%, 0);
+         overflow: hidden;
+         z-index: 3;
+      }
+ .helmetShell::before {
+         content: "";
+         display: block;
+         position: absolute;
+         width: 38%;
+         height: 136%;
+         background: white;
+         left: 31%;
+         top: -18%;
+         transform: skewX(-12deg);
+         clip-path: polygon(0 0, 100% 0, 76% 100%, 28% 100%);
+      }
+ .helmetShell::after {
+         content: "";
+         display: block;
+         position: absolute;
+         width: 100%;
+         height: 13%;
+         background: #b80e17;
+         left: 0;
+         bottom: 0;
+      }
+ .helmetVisor {
+         width: 24%;
+         height: 6.5%;
+         background: rgba(65, 175, 205, 0.35);
+         border: 0.6vmin solid #252b30;
+         border-radius: 50% 50% 35% 35% / 45% 45% 20% 20%;
+         top: 19%;
+         left: 50%;
+         transform: translate(-50%, 0);
+         box-shadow: inset 0 0 1vmin #ffffffaa;
+         z-index: 4;
+      }
+ .eye {
+         width: 1.9%;
+         height: 1.9%;
+         top: 23.55%;
+         left: 50%;
+         transform: translate(-50%, 0) translate(-2.5vmin, 0);
+         z-index: 5;
+      }
+      /* Thats all for AI code.
+       The helmetShell property creates the physical red & white helmet overlayed over the head of the turkey, and the helmetVisor property creates a transparent area where only the eyes are seen.*/
+ .tail {
+         width: 20%;
+         height: 40%;
+         background: var(--orange1);
+         border-radius: 100% / 30% 30% 170% 170%;
+ transform-origin: 50% 100%;
+         top: 30%;
+         left: 50%;
+         transform: translate(-50%, 0);
+      }
+.tail:nth-child(odd) {
+         background: var(--red1);
+      }
+
+      .tail:nth-child(even) {
+         background: var(--white1);
+      }
+    .tail:nth-child(1) {
+         transform: translate(-50%, 0) rotate(0);
+      }
+
+      .tail:nth-child(2) {
+         transform: translate(-50%, 0) rotate(17deg);
+      }
+
+      .tail:nth-child(3) {
+         transform: translate(-50%, 0) rotate(34deg);
+      }
+
+      .tail:nth-child(4) {
+         transform: translate(-50%, 0) rotate(51deg);
+      }
+
+      .tail:nth-child(5) {
+         transform: translate(-50%, 0) rotate(68deg);
+      }
+
+      .tail:nth-child(6) {
+         transform: translate(-50%, 0) rotate(85deg);
+      }
+
+      .tail:nth-child(7) {
+         transform: translate(-50%, 0) rotate(102deg);
+      }
+
+      .tail:nth-child(8) {
+         transform: translate(-50%, 0) rotate(-17deg);
+      }
+
+      .tail:nth-child(9) {
+         transform: translate(-50%, 0) rotate(-34deg);
+      }
+
+      .tail:nth-child(10) {
+         transform: translate(-50%, 0) rotate(-51deg);
+      }
+
+      .tail:nth-child(11) {
+         transform: translate(-50%, 0) rotate(-68deg);
+      }
+
+      .tail:nth-child(12) {
+         transform: translate(-50%, 0) rotate(-85deg);
+      }
+
+      .tail:nth-child(13) {
+         transform: translate(-50%, 0) rotate(-102deg);
+      }
+
